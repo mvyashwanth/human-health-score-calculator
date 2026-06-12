@@ -1,0 +1,78 @@
+server:
+  port: ${SERVER_PORT:9090}
+
+spring:
+  application:
+    name: tool86-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:tool86db}
+    username: ${DB_USER:tool86user}
+    password: ${DB_PASSWORD:MyPass123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Simple in-memory cache — no Redis needed
+  cache:
+    type: simple
+
+  # Mail — disabled for local dev
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:test@gmail.com}
+    password: ${MAIL_PASSWORD:testpassword}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+  # Disable Thymeleaf template check
+  thymeleaf:
+    check-template-location: false
+
+jwt:
+  secret: ${JWT_SECRET:Tool86SecretKeyForJWTSigningMustBe32CharsLong!!}
+  expiration: 86400000
+
+ai:
+  service:
+    url: ${AI_SERVICE_URL:http://localhost:5000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.internship.tool: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
